@@ -26,13 +26,13 @@ export default function Footer() {
               CONTACT
             </p>
             <a
-              href="mailto:jimy@example.edu.cn"
+              href="mailto:202301150505@csust.edu.cn"
               className="text-base sm:text-lg font-medium transition-colors duration-300"
               style={{ color: 'var(--text-primary)', textDecoration: 'none' }}
               onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--accent-gold)')}
               onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-primary)')}
             >
-              jimy@example.edu.cn
+              202301150505@csust.edu.cn
             </a>
           </div>
 
@@ -41,7 +41,7 @@ export default function Footer() {
               className="text-xs"
               style={{ color: 'var(--text-muted)', letterSpacing: '0.05em' }}
             >
-              &copy; {new Date().getFullYear()} 季明远 · All Rights Reserved
+              &copy; {new Date().getFullYear()} 徐晟壹 · All Rights Reserved
             </p>
           </div>
         </motion.div>

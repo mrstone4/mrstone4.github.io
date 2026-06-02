@@ -5,33 +5,15 @@ interface Patent {
   date: string;
   title: string;
   number: string;
-  country: string;
+  authors: string;
 }
 
 const patents: Patent[] = [
   {
-    date: '2024.08',
-    title: '基于图神经网络的动态时空预测方法及系统',
-    number: 'ZL 2024 1 0123456.7',
-    country: '中国',
-  },
-  {
-    date: '2023.11',
-    title: '自适应拓扑学习的多智能体协同决策装置',
-    number: 'ZL 2023 1 0890123.4',
-    country: '中国',
-  },
-  {
-    date: '2023.03',
-    title: 'Method and Apparatus for Spatial-Temporal Feature Extraction in Dynamic Environments',
-    number: 'US 11,742,XXX B2',
-    country: '美国',
-  },
-  {
-    date: '2022.09',
-    title: '一种基于注意力机制的图像场景理解方法',
-    number: 'ZL 2022 1 0567890.1',
-    country: '中国',
+    date: '2026.02.24',
+    title: '一种基于直方图交互注意力的路面裂缝精确分割方法',
+    number: 'CN121564336A',
+    authors: '熊兵; 徐晟壹; 王好; 王建新; 罗元盛; 赵锦元',
   },
 ];
 
@@ -90,7 +72,19 @@ function PatentItem({ patent, index }: { patent: Patent; index: number }) {
           {patent.title}
         </h3>
         <p className="text-xs sm:text-sm" style={{ color: 'var(--text-muted)', letterSpacing: '0.02em' }}>
-          {patent.number} · {patent.country}
+          {patent.number} ·{' '}
+          {patent.authors.split('; ').map((author, i) => (
+            <span key={i}>
+              {author === '徐晟壹' ? (
+                <strong style={{ color: 'var(--text-primary)', fontWeight: 600 }}>
+                  {author}
+                </strong>
+              ) : (
+                author
+              )}
+              {i < patent.authors.split('; ').length - 1 ? '; ' : ''}
+            </span>
+          ))}
         </p>
       </div>
     </motion.div>

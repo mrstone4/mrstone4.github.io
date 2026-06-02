@@ -8,32 +8,26 @@ interface Publication {
   title: string;
   authors: string[];
   venue: string;
+  url: string;
   highlight?: string;
 }
 
 const publications: Publication[] = [
   {
-    date: '2024.12',
-    image: '/paper1.jpg',
-    title: 'Graph-Based Neural Dynamics for Spatiotemporal Forecasting',
-    authors: ['Mingyuan Ji', 'Wei Zhang', 'Hao Chen', 'Li Wang'],
-    venue: 'NeurIPS 2024 (Thirty-eighth Conference on Neural Information Processing Systems)',
-    highlight: 'Best Paper Award',
+    date: '2026.03',
+    image: '/paper/HOLOTrack/HOLO.png',
+    title: 'HOLO-Track: Scale-Adaptive Geometric Association with Redundant Initialization Suppression for Multi-Object Tracking',
+    authors: ['Shengyi Xu', 'Jian Wang'],
+    venue: 'RPIC2026 (2026 International Conference on Robot Perception and Intelligent Control)',
+    url: 'https://ieeexplore.ieee.org/abstract/document/11517938',
   },
   {
-    date: '2024.06',
-    image: '/paper2.jpg',
-    title: 'Spatial-Temporal Attention Networks for Dynamic Scene Understanding',
-    authors: ['Mingyuan Ji', 'Xiao Liu', 'Jing Yu', 'Kai Zhao'],
-    venue: 'CVPR 2024 (IEEE/CVF Conference on Computer Vision and Pattern Recognition)',
-  },
-  {
-    date: '2023.07',
-    image: '/paper3.jpg',
-    title: 'Adaptive Graph Convolution with Learnable Topology for Multi-Agent Systems',
-    authors: ['Mingyuan Ji', 'Rui Li', 'Fan Wu', 'Shuo Chen', 'Yuan Gao'],
-    venue: 'ICML 2023 (Fortieth International Conference on Machine Learning)',
-    highlight: 'Oral Presentation',
+    date: '2026.01',
+    image: '/paper/URMNet/URMNet.png',
+    title: 'URMNet: An Lightweight Multi-Directional Fusion Network for Road Crack Segmentation',
+    authors: ['Shengyi Xu'],
+    venue: 'EEICAI2026 (2026 International Conference on Electrical Engineering, Intelligent Control and Artificial Intelligence)',
+    url: 'https://ieeexplore.ieee.org/abstract/document/11441881',
   },
 ];
 
@@ -90,13 +84,21 @@ function PublicationItem({ pub, index }: { pub: Publication; index: number }) {
             wordBreak: 'keep-all',
           }}
         >
-          {pub.title}
+          <a
+            href={pub.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ textDecoration: 'none', color: 'inherit' }}
+            className="hover:underline"
+          >
+            {pub.title}
+          </a>
         </h3>
 
         <p className="text-xs sm:text-sm mb-2" style={{ color: 'var(--text-muted)', lineHeight: 1.6 }}>
           {pub.authors.map((author, i) => (
             <span key={i}>
-              {author === 'Mingyuan Ji' ? (
+              {author === 'Shengyi Xu' ? (
                 <strong style={{ color: 'var(--text-primary)', fontWeight: 600 }}>
                   {author}
                 </strong>

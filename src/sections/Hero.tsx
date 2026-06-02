@@ -2,9 +2,9 @@ import { motion } from 'framer-motion';
 
 const links = [
   { icon: '◆', label: '个人主页', href: '#' },
-  { icon: '◇', label: 'Google Scholar', href: 'https://scholar.google.com' },
-  { icon: '○', label: 'GitHub', href: 'https://github.com' },
-  { icon: '□', label: '邮箱联系', href: 'mailto:jimy@example.edu.cn' },
+  { icon: '◇', label: 'Google Scholar', href: 'https://scholar.google.com.hk/citations?user=iN4_mT8AAAAJ&hl=zh-CN' },
+  { icon: '○', label: 'GitHub', href: 'https://github.com/mrstone4' },
+  { icon: '□', label: '202301150505@csust.edu.cn', href: 'mailto:202301150505@csust.edu.cn' },
 ];
 
 const navItems = [
@@ -64,13 +64,13 @@ export default function Hero() {
                 letterSpacing: '-0.04em',
               }}
             >
-              季明远
+              徐晟壹
             </h1>
             <p
               className="text-base sm:text-lg font-medium tracking-wide mb-8 sm:mb-10"
               style={{ color: 'var(--text-muted)', letterSpacing: '0.15em' }}
             >
-              研究员 / 博士生导师
+              本科在读
             </p>
           </motion.div>
 
@@ -89,7 +89,7 @@ export default function Hero() {
                 fontSize: 'clamp(14px, 1.1vw, 16px)',
               }}
             >
-              从事机器学习与计算机视觉领域的研究工作，专注于图神经网络、空间计算与智能系统架构设计。曾主持多项国家级科研项目，研究成果发表于 NeurIPS、CVPR、ICML 等顶级学术会议。致力于将前沿算法理论转化为可落地的工程实践，推动人工智能技术在科学计算与产业应用中的深度融合。
+              目前从事机器学习、计算机视觉与图神经网络方向的研究，同时对 AI for 生物交叉领域充满兴趣。致力于将前沿算法理论与实际应用结合，探索人工智能在科学计算与生命科学中的潜在价值。
             </p>
           </motion.div>
         </div>
@@ -112,8 +112,8 @@ export default function Hero() {
               }}
             >
               <img
-                src="/avatar.jpg"
-                alt="季明远"
+                src="/avatar2.jpg"
+                alt="徐晟壹"
                 className="w-full h-full object-cover"
                 style={{ filter: 'grayscale(10%) contrast(1.05)' }}
               />
