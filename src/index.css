@@ -1,37 +1,54 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;600;700;800;900&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --bg-primary: #f8f7f4;
-    --bg-card: #ffffff;
-    --text-primary: #111111;
-    --text-muted: #9c9c9c;
-    --accent-gold: #eab308;
-    --border-divider: #e2e2e2;
-    --background: 40 14% 96%;
-    --foreground: 0 0% 7%;
+    --paper-bg: #f6f2e8;
+    --ink-primary: #17161c;
+    --ink-muted: #5d5a66;
+    --frame-line: rgba(23, 22, 28, 0.32);
+    --frame-strong: #17161c;
+    --panel-surface: rgba(255, 255, 255, 0.62);
+    --panel-header-bg: #17161c;
+    --panel-header-fg: #f6f2e8;
+
+    --accent-rose: #e43f6f;
+    --accent-amber: #f2c94c;
+    --accent-teal: #1fa39c;
+    --accent-coral: #e87a48;
+
+    --background: 42 39% 94%;
+    --foreground: 250 12% 10%;
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 7%;
+    --card-foreground: 250 12% 10%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 7%;
-    --primary: 0 0% 7%;
-    --primary-foreground: 40 14% 96%;
-    --secondary: 40 10% 92%;
-    --secondary-foreground: 0 0% 7%;
-    --muted: 40 10% 92%;
-    --muted-foreground: 0 0% 61%;
-    --accent: 40 10% 92%;
-    --accent-foreground: 0 0% 7%;
+    --popover-foreground: 250 12% 10%;
+    --primary: 250 12% 10%;
+    --primary-foreground: 42 39% 94%;
+    --secondary: 42 25% 89%;
+    --secondary-foreground: 250 12% 10%;
+    --muted: 42 20% 88%;
+    --muted-foreground: 255 6% 43%;
+    --accent: 42 25% 89%;
+    --accent-foreground: 250 12% 10%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 89%;
-    --input: 0 0% 89%;
-    --ring: 0 0% 7%;
-    --radius: 0.25rem;
+    --border: 250 10% 80%;
+    --input: 250 10% 80%;
+    --ring: 250 12% 10%;
+    --radius: 0.125rem;
+  }
+
+  .dark {
+    --paper-bg: #110f19;
+    --ink-primary: #f4f0e6;
+    --ink-muted: #a29db0;
+    --frame-line: rgba(244, 240, 230, 0.24);
+    --frame-strong: rgba(244, 240, 230, 0.82);
+    --panel-surface: rgba(22, 20, 34, 0.78);
+    --panel-header-bg: #f6f2e8;
+    --panel-header-fg: #14121d;
   }
 
   html {
@@ -39,22 +56,100 @@
   }
 
   body {
-    font-family: "Inter", "Noto Sans SC", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-    background-color: var(--bg-primary);
-    color: var(--text-primary);
+    font-family: "Space Grotesk", "Noto Sans SC", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background-color: var(--paper-bg);
+    color: var(--ink-primary);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
-  }
-
-  ::selection {
-    background-color: rgba(234, 179, 8, 0.2);
-    color: var(--text-primary);
+    transition: background-color 0.35s ease, color 0.35s ease;
   }
 }
 
-@layer components {
-  .text-balance {
-    text-wrap: balance;
+@layer utilities {
+  .font-editorial-italic {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", "Songti SC", serif;
+    font-style: italic;
+    font-weight: 700;
+  }
+
+  /* Bold, fuller display/label monospace */
+  .font-tech-bold {
+    font-family: "Space Grotesk", "JetBrains Mono", "Noto Sans SC", sans-serif;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-mono-heavy {
+    font-family: "JetBrains Mono", "Space Grotesk", ui-monospace, monospace;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bg-spectrum {
+    background: linear-gradient(90deg, #1fa39c 0%, #c8b648 45%, #e8834a 75%, #e43f6f 100%);
+  }
+
+  .bg-header-sunset {
+    background: linear-gradient(90deg, #f2c94c 0%, #e8834a 66%, #e43f6f 100%);
+  }
+
+  /* Light-mode page subtle architectural texture */
+  .bg-paper-texture {
+    background-color: var(--paper-bg);
+    background-image:
+      linear-gradient(to right, rgba(23, 22, 28, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(23, 22, 28, 0.03) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  /* Dark-mode Figure-1 tactical grid */
+  .dark .bg-paper-texture {
+    background-color: var(--paper-bg);
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  /* Deep burnt-orange to dark obsidian gradient card (Light mode Fig.4 contrast card) */
+  .profile-card-gradient-dark {
+    background:
+      radial-gradient(circle at 88% 12%, rgba(182, 78, 32, 0.42) 0%, rgba(118, 42, 46, 0.28) 32%, rgba(28, 22, 38, 0.96) 66%, #13101c 100%),
+      #13101c;
+  }
+
+  /* Warm-Cream-to-Amber contrast card (Dark mode inverse contrast card) */
+  .profile-card-gradient-light {
+    background:
+      radial-gradient(circle at 88% 12%, rgba(214, 126, 54, 0.28) 0%, rgba(196, 86, 96, 0.14) 34%, rgba(246, 242, 232, 0.98) 70%, #f6f2e8 100%),
+      #f6f2e8;
+  }
+
+  /* Circular halftone dots masked strictly to the top-right orb region */
+  .corner-dots-light {
+    background-image: radial-gradient(rgba(255, 196, 138, 0.22) 1.25px, transparent 1.25px);
+    background-size: 9px 9px;
+    -webkit-mask-image: radial-gradient(circle at 90% 10%, #000 0%, rgba(0, 0, 0, 0.65) 36%, transparent 70%);
+    mask-image: radial-gradient(circle at 90% 10%, #000 0%, rgba(0, 0, 0, 0.65) 36%, transparent 70%);
+  }
+
+  .corner-dots-dark {
+    background-image: radial-gradient(rgba(23, 22, 28, 0.22) 1.35px, transparent 1.35px);
+    background-size: 9px 9px;
+    -webkit-mask-image: radial-gradient(circle at 90% 10%, #000 0%, rgba(0, 0, 0, 0.65) 38%, transparent 72%);
+    mask-image: radial-gradient(circle at 90% 10%, #000 0%, rgba(0, 0, 0, 0.65) 38%, transparent 72%);
+  }
+
+  /* Page-level top-right sunset halftone dots */
+  .page-corner-dots {
+    background-image: radial-gradient(rgba(228, 63, 111, 0.22) 1.5px, transparent 1.5px);
+    background-size: 12px 12px;
+    -webkit-mask-image: radial-gradient(circle at 95% 4%, #000 0%, rgba(0, 0, 0, 0.6) 40%, transparent 72%);
+    mask-image: radial-gradient(circle at 95% 4%, #000 0%, rgba(0, 0, 0, 0.6) 40%, transparent 72%);
+  }
+
+  .dark .page-corner-dots {
+    background-image: radial-gradient(rgba(242, 180, 108, 0.26) 1.5px, transparent 1.5px);
   }
 }
